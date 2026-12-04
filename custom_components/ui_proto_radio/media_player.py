@@ -106,7 +106,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
             pass
 
     # Passende Konfiguration laden
-    radio_config = load_radio_config(detected_model)
+    radio_config = await hass.async_add_executor_job(load_radio_config, detected_model)
 
     player = UIProtoRadioPlayer(host, entry.entry_id, radio_config)
     async_add_entities([player], True)
